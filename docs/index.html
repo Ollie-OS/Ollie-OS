@@ -165,6 +165,11 @@
   .dl em { margin-top: 12px; align-self: flex-start; font-style: normal; font-weight: 800; background: rgba(255,255,255,.18);
     padding: 7px 14px; border-radius: 8px; font-size: 15px; }
   .dl.win { background: var(--blue); } .dl.mac { background: var(--navy); } .dl.lin { background: var(--teal); } .dl.upd { background: var(--ink); }
+  .qr { display: flex; align-items: center; gap: 20px; max-width: 460px; margin: 28px auto 0; background: #fff;
+        border: 1px solid #E4DED2; border-radius: var(--radius); padding: 16px 20px; }
+  .qr img { width: 120px; height: 120px; flex: none; }
+  .qr b { display: block; font-size: 18px; margin-bottom: 4px; }
+  .qr p { margin: 0; color: var(--muted); font-size: 15px; }
   .note { text-align: center; color: var(--muted); margin-top: 24px; font-size: 15px; }
   .machelp { max-width: 880px; margin: 26px auto 0; background: var(--paper2); border-radius: var(--radius); padding: 16px 20px; font-size: 15px; color: var(--ink); }
   .machelp code { display: block; margin: 10px 0; padding: 11px 13px; background: var(--ink); color: #fff; border-radius: 8px; font-size: 13px; overflow-wrap: anywhere; user-select: all; }
@@ -477,6 +482,10 @@
       <code id="maccmd">bash &lt;(curl -fsSL https://raw.githubusercontent.com/robertpjenkins-bot/Ollie-OS/claude/fervent-gates-cs7smv/os/usb/mac/ollie-mac-install.sh)</code>
       <button type="button" onclick="var t=document.getElementById('maccmd').textContent;if(navigator.clipboard){navigator.clipboard.writeText(t)};this.textContent='Copied: now paste it in Terminal'">Copy the line</button>
       &nbsp;If macOS won't open the .dmg: System Settings, Privacy &amp; Security, Open Anyway.
+    </div>
+    <div class="qr">
+      <img src="ollie-os-qr.svg" alt="QR code for the Ollie OS website">
+      <div><b>Scan to open on a phone</b><p>Point a phone camera at it to open this website, or share it with a friend.</p></div>
     </div>
     <p class="note">This version: <a href="https://github.com/robertpjenkins-bot/Ollie-OS/releases/latest">the newest Ollie OS</a> · The whole Ollie OS (ISO) and more: <a href="https://github.com/robertpjenkins-bot/Ollie-OS/releases/tag/ollie-os-newest">Ollie OS (newest)</a> · Every version: <a href="https://github.com/robertpjenkins-bot/Ollie-OS/releases">all releases</a><br>Made for 64-bit PCs with Intel or AMD chips, Intel Macs and the Steam Deck. A Mac with an Apple chip can make the USB drive, but can't run Ollie OS itself. The installers look in your Downloads folder for Ollie OS first, so a file you already have is not downloaded again.</p>
   </div>
