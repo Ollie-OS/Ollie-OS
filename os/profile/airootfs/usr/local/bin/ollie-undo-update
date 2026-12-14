@@ -30,11 +30,19 @@ restart() {
 current="$("$helper" current 2>/dev/null)"
 if [[ -n $current ]]; then
     s="$(sudo -n "$helper" list 2>/dev/null | awk -v n="$current" '$1 == n {print $2}')"
-    kdialog --title "$TITLE" --yes-label "Yes, keep it" --no-label "No" --yesno \
+    # The safe answer is the one Enter picks: going back for good takes away
+    # every app added since that day (it was picked by accident from the
+    # start-up menu, and apps "disappeared").
+    kdialog --title "$TITLE" --yes-label "Use the newest (recommended)" --no-label "Keep this older one" --warningyesno \
         "This is Ollie OS as it was on $(when "${s:-0}") (before an update).
+It was picked on the start-up menu.
 
-Use this one from now on? Your files, games and drawings are the same either way.
-(No: the next start is the newest Ollie OS again.)" || exit 0
+Keeping it takes away every app added and update made since that day.
+Your files, games and drawings are the same either way.
+
+Use the newest Ollie OS again from the next start?" && exit 0
+    kdialog --title "$TITLE" --yes-label "Keep this older one" --no-label "Cancel" --warningyesno \
+        "Sure? Apps added since $(when "${s:-0}") will be gone for good." || exit 0
     admin
     run restore "$current"
     restart "Kept. Ollie OS stays like this from now on; Update Ollie OS can bring it up to date again later."

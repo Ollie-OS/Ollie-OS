@@ -281,6 +281,7 @@ def main():
     write_events()
     pads = {}          # device: {"fd", "ranges"}
     conf_time, last_scan, last_state, last = 0, 0.0, 0.0, time.time()
+    last_steam, steam = 0.0, False
     state = (False, False, False)
     while True:
         now = time.time()
@@ -309,12 +310,19 @@ def main():
                     brain.learning = False
         if now - last_state > 0.5:
             last_state = now
-            state = (os.path.exists(HUB_OPEN) or os.path.exists(MENU_OPEN), game_running(), steam_running() if pads else False)
+            # (Is Steam running: every 3 seconds, not every half: it looks
+            # through every program, and Ollie OS lagged with a controller in.)
+            if now - last_steam > 3:
+                last_steam, steam = now, steam_running() if pads else False
+            state = (os.path.exists(HUB_OPEN) or os.path.exists(MENU_OPEN), game_running(), steam)
             if os.path.exists(LEARN_ASK):
                 os.remove(LEARN_ASK)
                 brain.learning = True
         fds = {p["fd"]: d for d, p in pads.items()}
-        ready = select.select(list(fds), [], [], 0.016)[0] if fds else (time.sleep(0.5) or [])
+        # Waking 60 times a second only while a stick is pushed (it moves the
+        # mouse); otherwise it sleeps until the controller is used.
+        moving = any(abs(brain.axes.get(c, 0)) >= 0.15 for c in (ABS_X, ABS_Y, ABS_RY))
+        ready = select.select(list(fds), [], [], 0.016 if moving else 0.5)[0] if fds else (time.sleep(0.5) or [])
         for fd in ready:
             dev = fds[fd]
             try:

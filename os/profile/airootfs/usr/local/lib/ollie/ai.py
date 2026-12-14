@@ -211,12 +211,29 @@ def total_gb():
         return 16.0
 
 
+def roomy(model):
+    """True when this computer has RAM to spare beside the brain (8 GB more
+    than it): then it is kept loaded until the computer is turned off. On a
+    computer without that much (Large or Genius on 16 GB), keeping it loaded
+    all the time left too little for Firefox, Steam and games: everything
+    lagged, and apps were stopped (and lost what they had not saved)."""
+    gb = model_gb(model)
+    return bool(gb) and total_gb() >= gb + 8
+
+
+def keep_alive(model):
+    """How long Ollama keeps the brain loaded after an answer: until the
+    computer is turned off when there is room (roomy), else 10 minutes, so
+    the memory goes back to the rest of Ollie OS when Ollie AI is not used."""
+    return -1 if roomy(model) else "10m"
+
+
 def chat_memory(model):
     """The chat memory (tokens) this brain gets: 16384, but never more than
     fits beside the brain in this computer's RAM (with room for Ollie OS and
     an app or two; too much made Ollama run out of memory and stop). The same
     on every Speed and for every answer: a brain is loaded into memory once
-    and stays there (keep_alive -1) until the computer is turned off, or the
+    and stays there (see keep_alive) until the computer is turned off, or the
     person frees the memory in Brains. (A different size would load it again.)"""
     want = 16384
     gb = model_gb(model)
@@ -301,7 +318,7 @@ def chat_body(model, history, tools_ok):
     ctx = chat_memory(model)
     # (A lower temperature: it keeps closer to what the person said.)
     body = {"model": model, "messages": fit_history(history, ctx), "stream": True,
-            "options": {"num_ctx": ctx, "temperature": 0.35}, "keep_alive": -1}  # (kept loaded: see chat_memory)
+            "options": {"num_ctx": ctx, "temperature": 0.35}, "keep_alive": keep_alive(model)}
     note = {"fast": FAST_NOTE, "smart": SMART_NOTE}.get(effort(), "")
     if note and body["messages"] and body["messages"][0]["role"] == "system":
         body["messages"] = [{"role": "system", "content": body["messages"][0]["content"] + note}] + body["messages"][1:]
@@ -620,7 +637,15 @@ def scan():
     except OSError:
         pass
     model = c.get("MODEL", "")
-    if model and any(n == model or n == model + ":latest" for n in (ollama_names() or [])):
+    # Only with RAM to spare (roomy): otherwise the brain at every login took
+    # the memory Firefox, Steam and games need, and Ollie OS lagged. Later, and
+    # gently, so logging in itself is not slowed down.
+    if model and roomy(model) and any(n == model or n == model + ":latest" for n in (ollama_names() or [])):
+        time.sleep(90)
+        try:
+            os.nice(10)
+        except OSError:
+            pass
         ok = tools_ok_for(model)
         warm(model, system_for(c.get("SIZE", ""), ok), ok, wait=True)
 
@@ -1039,6 +1064,19 @@ def pull(model, status):
     # The internet not there yet (Wi-Fi still connecting at the first start) or
     # gone for a moment: it waits and goes on where it stopped, for up to
     # about 20 minutes. A model the library does not have fails at once.
+    # Room on the drive first: a drive that fills up makes apps lose what
+    # they save (Firefox its logins) and updates and new apps fail.
+    need = next((gb for m, _, gb in SIZES.values() if m == model), 0)
+    try:
+        where = next((d for d in [models_dir(), "/var/lib/ollama", "/"] if d and os.path.isdir(d)), "/")
+        free = __import__("shutil").disk_usage(where).free / 1e9
+    except Exception:
+        free = 0
+    if need and free and free < need + 8:
+        say("ERROR Not enough room on this computer's drive: this brain needs about %.0f GB and only %.0f GB are free "
+            "(Ollie OS needs 8 GB left over, or apps start losing what they save). Delete a brain you do not use, "
+            "or move brains to a USB drive in Brains." % (need, free))
+        return 1
     last, problem = -1, ""
     for attempt in range(40):
         if attempt:

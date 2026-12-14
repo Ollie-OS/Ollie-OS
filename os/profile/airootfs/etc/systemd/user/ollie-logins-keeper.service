@@ -1,0 +1,13 @@
+# Firefox's website logins: brought back at login if Firefox lost them, and a
+# copy kept (also every 30 minutes, by the timer). See ollie-logins-keeper.
+[Unit]
+Description=Ollie OS Logins Keeper (keeps Firefox's website logins safe)
+
+[Service]
+Type=oneshot
+Nice=10
+IOSchedulingClass=idle
+ExecStart=/usr/local/bin/ollie-logins-keeper check
+
+[Install]
+WantedBy=default.target

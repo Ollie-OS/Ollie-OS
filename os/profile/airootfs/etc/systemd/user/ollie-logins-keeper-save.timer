@@ -1,0 +1,10 @@
+[Unit]
+Description=Keep a copy of Firefox's website logins every 30 minutes
+
+[Timer]
+OnStartupSec=10min
+OnUnitActiveSec=30min
+Unit=ollie-logins-keeper-save.service
+
+[Install]
+WantedBy=timers.target

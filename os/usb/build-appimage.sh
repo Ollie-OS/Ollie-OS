@@ -319,6 +319,9 @@ game_pack_files() { # game_pack_files: its files, into files=()
         usr/share/applications/ollie-ai.desktop usr/share/kglobalaccel/ollie-ai.desktop etc/xdg/autostart/ollie-ai-folder.desktop)
     files+=(usr/local/bin/ollie-data-saver usr/local/lib/ollie/start-menu etc/systemd/system/ollie-start-menu.service etc/systemd/system/multi-user.target.wants/ollie-start-menu.service
         etc/xdg/plasma-workspace/env/ollie-start-menu.sh etc/environment.d/20-ollie-firefox.conf)
+    # Logins Keeper: Firefox's website logins kept safe, and brought back when lost.
+    files+=(usr/local/bin/ollie-logins-keeper etc/systemd/user/ollie-logins-keeper.service etc/systemd/user/ollie-logins-keeper-save.{service,timer}
+        etc/systemd/user/default.target.wants/ollie-logins-keeper.service etc/systemd/user/timers.target.wants/ollie-logins-keeper-save.timer)
     while IFS= read -r f; do files+=("${f#"$air/"}"); done < <(find "$air/usr/local/share/ollie/start-menu" -type f | sort)
 }
 build_game_pack_updater() {
@@ -429,7 +432,8 @@ build_latest_updater() {
         usr/local/lib/ollie/snapshot usr/local/bin/ollie-undo-update usr/share/applications/ollie-undo-update.desktop
         etc/xdg/autostart/ollie-undo-update.desktop usr/local/share/ollie/pacman-hooks/00-ollie-save.hook
         etc/systemd/system/ollie-saved-cleanup.service etc/systemd/system/multi-user.target.wants/ollie-saved-cleanup.service
-        usr/local/bin/ollie-first-setup usr/share/plasma/look-and-feel/org.ollieos.desktop/contents/layouts/org.kde.plasma.desktop-layout.js)
+        usr/local/bin/ollie-first-setup usr/share/plasma/look-and-feel/org.ollieos.desktop/contents/layouts/org.kde.plasma.desktop-layout.js
+        usr/local/bin/ollie-fixer usr/local/bin/ollie-fixer-helper usr/share/applications/ollie-fixer.desktop)
     for f in "$air"/usr/share/icons/hicolor/*/apps/ollie-*.png "$air"/usr/share/icons/hicolor/scalable/apps/ollie-*.svg; do files+=("${f#"$air/"}"); done
     mapfile -t files < <(printf '%s\n' "${files[@]}" | awk '!seen[$0]++')
     apps_updater_extra() {

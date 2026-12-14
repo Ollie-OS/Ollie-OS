@@ -86,15 +86,39 @@ All of it is on the desktop (Steam-problem.txt): DC - Debug Computer can help, o
     exit 1
 }
 
+# Firefox forgot the logins: the copy Logins Keeper keeps is put back.
+fix_logins() {
+    local out
+    while pgrep -u "$UID" -x firefox >/dev/null; do
+        kdialog --title "$TITLE" --yes-label "It is closed" --no-label "Cancel" --yesno \
+            "Close Firefox first (all its windows), then press \"It is closed\"." || exit 0
+    done
+    kdialog --title "$TITLE" --yes-label "Bring them back" --no-label "Cancel" --yesno \
+        "Firefox's website logins and saved passwords are put back as they were
+when Ollie OS last kept a copy of them (it does every 30 minutes).
+
+Logins made since then are lost." || exit 0
+    if out="$(/usr/local/bin/ollie-logins-keeper restore 2>&1)"; then
+        kdialog --title "$TITLE" --msgbox "$out
+
+Open Firefox: you should be logged in again."
+    else
+        kdialog --title "$TITLE" --sorry "$out"
+    fi
+    exit 0
+}
+
 home_room="$(room "$HOME")"
 ((home_room >= LOW)) || out_of_room "$home_room"
 
 choice="$(kdialog --title "$TITLE" --menu "What is wrong?" \
     steam "Steam does not open" \
+    logins "Firefox forgot my logins" \
     room "Ollie OS is out of room" \
     programs "A program is broken: check every system program")" || exit 0
 case "$choice" in
 steam) fix_steam ;;
+logins) fix_logins ;;
 room) exec /usr/local/bin/ollie-storage ;;
 esac
 

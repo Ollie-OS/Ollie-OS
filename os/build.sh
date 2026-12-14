@@ -151,6 +151,7 @@ file_permissions=(
   ["/usr/local/lib/ollie/drive-finish"]="0:0:755"
   ["/usr/local/bin/ollie-steam"]="0:0:755"
   ["/usr/local/bin/ollie-speed-boost"]="0:0:755"
+  ["/usr/local/bin/ollie-logins-keeper"]="0:0:755"
   ["/usr/local/lib/ollie/speed-boost-hook"]="0:0:755"
   ["/usr/local/lib/ollie/boot-splash"]="0:0:755"
   ["/usr/local/bin/ollie-startup-sound"]="0:0:755"
