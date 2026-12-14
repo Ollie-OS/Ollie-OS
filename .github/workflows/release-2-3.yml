@@ -1,0 +1,35 @@
+name: Make the Ollie OS 2.3 release
+
+# One time: a new release "Ollie OS 2.3" (tag ollieosv2.3, marked Latest),
+# with the ISO as one file (and its checksum) and the installers from
+# "Ollie OS (newest)", and the two updaters from downloads/. Runs when
+# .github/release-2-3.txt is pushed.
+on:
+  push:
+    branches: ["claude/fervent-gates-cs7smv"]
+    paths: [".github/release-2-3.txt"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p rel
+          gh release download ollie-os-newest -D rel -p 'ollie-os-*.iso' -p 'ollie-os-*.iso.sha256' \
+            -p 'Ollie-OS-Installer-Windows.exe' -p 'Ollie-OS-Installer-Mac.dmg' -p 'Ollie-OS-Installer-x86_64.AppImage'
+          cp downloads/Ollie-OS-Latest-Updater-x86_64.AppImage downloads/Ollie-AI-Updater-x86_64.AppImage rel/
+          ls -la rel
+          [ "$(ls rel | wc -l)" -eq 7 ]
+          ls rel/*.iso >/dev/null
+          target="$(gh release view ollie-os-newest --json targetCommitish -q .targetCommitish)"
+          gh release create ollieosv2.3 --latest --title "Ollie OS 2.3" --notes-file downloads/ollie-os-2.3-notes.md --target "$target" rel/*
+          gh release view ollieosv2.3 --json assets -q '.assets[] | .name + " " + (.size|tostring)'
