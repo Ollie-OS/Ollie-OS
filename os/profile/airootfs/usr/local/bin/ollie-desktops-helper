@@ -1,0 +1,161 @@
+#!/bin/bash
+# Desktops' root helper: puts another desktop on (downloaded from Arch Linux's
+# packages) and makes it the one Ollie OS logs into. Your account, its files,
+# games and settings stay exactly as they are: every desktop opens the same
+# home folder, so Documents, Pictures, Downloads, the Desktop folder, Steam
+# and its games are all there.
+#
+#   ollie-desktops-helper list           ID NAME INSTALLED(0/1) CURRENT(0/1), one per line
+#   ollie-desktops-helper use ID         download it (if needed) and log into it from now on
+#   ollie-desktops-helper session        the login session file in use now
+#
+# Prints "PROGRESS n text", "ERROR why" and "DONE" lines for the window.
+set -uo pipefail
+[[ $EUID -eq 0 || ${1:-} == list || ${1:-} == session ]] || { echo "run as root" >&2; exit 1; }
+
+readonly CONF=/etc/ollie/desktop AUTOLOGIN=/etc/sddm.conf.d/20-autologin.conf STATE=/var/lib/sddm/state.conf
+readonly LIB=/usr/local/lib/ollie/desktops
+# ID|Name|packages|session files to look for (first found wins)|x11 or wayland
+readonly DESKTOPS=(
+    "plasma|KDE Plasma|plasma-desktop|plasma|wayland"
+    "gnome|GNOME|gnome|gnome gnome-wayland|wayland"
+    "cosmic|COSMIC|cosmic|cosmic|wayland"
+    "cinnamon|Cinnamon|cinnamon gnome-terminal|cinnamon|x11"
+    "xfce|Xfce|xfce4 xfce4-goodies|xfce|x11"
+    "mate|MATE|mate mate-extra|mate|x11"
+    "lxqt|LXQt|lxqt openbox breeze-icons|lxqt|x11"
+    "budgie|Budgie|budgie gnome-terminal|budgie-desktop|wayland"
+    "deepin|Deepin|deepin deepin-terminal|deepin|x11"
+    "enlightenment|Enlightenment|enlightenment terminology|enlightenment|x11"
+    "hyprland|Hyprland|hyprland kitty wofi waybar|hyprland|wayland"
+    "sway|Sway|sway swaybg swayidle swaylock foot wmenu|sway|wayland"
+    "i3|i3|i3-wm i3status i3lock dmenu xterm|i3|x11"
+    "bspwm|bspwm|bspwm sxhkd dmenu xterm|ollie-bspwm|x11"
+    "awesome|AwesomeWM|awesome xterm|awesome|x11"
+    "dwm|dwm|dmenu xterm base-devel git libx11 libxft libxinerama|ollie-dwm|x11"
+    "openbox|Openbox|openbox obconf-qt xterm tint2|openbox|x11"
+)
+# X11 desktops need the X server (Ollie OS itself runs on Wayland without one).
+readonly X11_PACKAGES="xorg-server xorg-xauth xorg-xinit xorg-xrdb"
+
+field() { cut -d'|' -f"$2" <<<"$1"; }
+entry() { local d; for d in "${DESKTOPS[@]}"; do [[ ${d%%|*} == "$1" ]] && { echo "$d"; return 0; }; done; return 1; }
+progress() { echo "PROGRESS $*"; }
+fail() { echo "ERROR $*"; exit 1; }
+
+session_file() { # session_file ID: its login session file, if it is installed
+    local e s dir
+    e="$(entry "$1")" || return 1
+    for s in $(field "$e" 4); do
+        for dir in /usr/share/wayland-sessions /usr/share/xsessions; do
+            [[ -f $dir/$s.desktop ]] && { echo "$dir/$s.desktop"; return 0; }
+        done
+    done
+    return 1
+}
+current() { cat "$CONF" 2>/dev/null || echo plasma; }
+
+# The window managers that start with nothing usable get a sensible start:
+# bspwm's example settings (its terminal Konsole), and dwm built from its source.
+setup_bspwm() {
+    install -d "$LIB"
+    cat >"$LIB/start-bspwm" <<'EOF'
+#!/bin/bash
+# bspwm with its example settings the first time (Konsole as its terminal).
+cfg="${XDG_CONFIG_HOME:-$HOME/.config}"
+if [[ ! -e $cfg/bspwm/bspwmrc ]]; then
+    install -d "$cfg/bspwm" "$cfg/sxhkd"
+    install -m 0755 /usr/share/doc/bspwm/examples/bspwmrc "$cfg/bspwm/bspwmrc"
+    sed 's/urxvt/konsole/' /usr/share/doc/bspwm/examples/sxhkdrc >"$cfg/sxhkd/sxhkdrc"
+fi
+exec bspwm
+EOF
+    chmod 0755 "$LIB/start-bspwm"
+    printf '[Desktop Entry]\nName=bspwm\nComment=Tiling window manager\nExec=%s\nType=Application\n' \
+        "$LIB/start-bspwm" >/usr/share/xsessions/ollie-bspwm.desktop
+}
+setup_dwm() {
+    local src
+    command -v dwm >/dev/null && [[ -f /usr/share/xsessions/ollie-dwm.desktop ]] && return 0
+    progress 80 "Building dwm (it comes as source code)"
+    src="$(mktemp -d)"
+    git clone -q --depth 1 https://git.suckless.org/dwm "$src/dwm" || { rm -rf "$src"; fail "dwm could not be downloaded. Is the internet connected?"; }
+    # Konsole as its terminal (dwm's own, st, is not in Arch Linux's packages).
+    sed -i 's/"st", NULL/"konsole", NULL/' "$src/dwm/config.def.h"
+    make -C "$src/dwm" clean install PREFIX=/usr/local >/dev/null 2>&1 || { rm -rf "$src"; fail "dwm could not be built."; }
+    rm -rf "$src"
+    printf '[Desktop Entry]\nName=dwm\nComment=Dynamic window manager\nExec=/usr/local/bin/dwm\nType=Application\n' \
+        >/usr/share/xsessions/ollie-dwm.desktop
+}
+
+# Log into SESSION (a session file) from now on: logging in by itself, and the
+# login screen's choice.
+set_session() { # set_session FILE
+    local file=$1 name
+    name="$(basename "$file" .desktop)"
+    if [[ -f $AUTOLOGIN ]]; then
+        sed -i "s/^Session=.*/Session=$name/" "$AUTOLOGIN"
+    fi
+    if [[ -f $STATE ]]; then
+        if grep -q '^Session=' "$STATE"; then
+            sed -i "s#^Session=.*#Session=$file#" "$STATE"
+        else
+            sed -i "/^\[Last\]/a Session=$file" "$STATE"
+        fi
+        chown sddm:sddm "$STATE" 2>/dev/null || true
+    fi
+    install -d /etc/ollie
+    echo "$file" >/etc/ollie/desktop-session
+}
+
+case "${1:-}" in
+list)
+    cur="$(current)"
+    for d in "${DESKTOPS[@]}"; do
+        id=${d%%|*}
+        session_file "$id" >/dev/null && have=1 || have=0
+        echo "$id|$(field "$d" 2)|$have|$([[ $id == "$cur" ]] && echo 1 || echo 0)"
+    done
+    ;;
+session)
+    cat /etc/ollie/desktop-session 2>/dev/null || echo /usr/share/wayland-sessions/plasma.desktop
+    ;;
+use)
+    id=${2:-}
+    e="$(entry "$id")" || fail "There is no desktop called \"$id\"."
+    name="$(field "$e" 2)"
+    pkgs="$(field "$e" 3)"
+    [[ $(field "$e" 5) == x11 ]] && pkgs+=" $X11_PACKAGES"
+    if ! session_file "$id" >/dev/null || [[ $id == dwm || $id == bspwm ]]; then
+        progress 3 "Getting ready to download $name"
+        # Another download or update first (pacman allows one at a time).
+        for _ in $(seq 1 120); do [[ -e /var/lib/pacman/db.lck ]] || break; sleep 5; done
+        # The whole system up to date with it, as Arch Linux needs (a part
+        # update can break programs); Ollie OS is saved first (Undo an update).
+        # shellcheck disable=SC2086
+        pacman -Syu --needed --noconfirm --noprogressbar $pkgs 2>&1 | awk -v name="$name" '
+            /^Packages \([0-9]+\)/ { match($0, /[0-9]+/); total = substr($0, RSTART, RLENGTH) }
+            / downloading / { n++; if (total) { p = 5 + int(n * 45 / total); if (p > 50) p = 50 } else p = 10; print "PROGRESS " p " Downloading " name; fflush() }
+            /^\( *[0-9]+\/[0-9]+\) (installing|upgrading|reinstalling)/ {
+                split(substr($0, 2), a, "/"); i = a[1] + 0; t = a[2] + 0
+                if (t) { print "PROGRESS " 50 + int(i * 40 / t) " Putting " name " on (" i " of " t ")"; fflush() } }
+            /^error:/ { print "ERROR " $0; fflush() }'
+        status=${PIPESTATUS[0]}
+        ((status == 0)) || fail "$name could not be downloaded. Is the internet connected? (Update Ollie OS can help if it keeps failing.)"
+        case $id in
+        bspwm) setup_bspwm ;;
+        dwm) setup_dwm ;;
+        esac
+    fi
+    file="$(session_file "$id")" || fail "$name was put on, but its login session was not found."
+    progress 95 "Logging into $name from now on"
+    set_session "$file"
+    echo "$id" >"$CONF"
+    progress 100 "$name is ready"
+    echo DONE
+    ;;
+*)
+    sed -n '2,/^set /p' "$0" | sed '$d; s/^# \{0,1\}//' >&2
+    exit 2
+    ;;
+esac

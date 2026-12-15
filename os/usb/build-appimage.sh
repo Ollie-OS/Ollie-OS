@@ -433,7 +433,9 @@ build_latest_updater() {
         etc/xdg/autostart/ollie-undo-update.desktop usr/local/share/ollie/pacman-hooks/00-ollie-save.hook
         etc/systemd/system/ollie-saved-cleanup.service etc/systemd/system/multi-user.target.wants/ollie-saved-cleanup.service
         usr/local/bin/ollie-first-setup usr/share/plasma/look-and-feel/org.ollieos.desktop/contents/layouts/org.kde.plasma.desktop-layout.js
-        usr/local/bin/ollie-fixer usr/local/bin/ollie-fixer-helper usr/share/applications/ollie-fixer.desktop)
+        usr/local/bin/ollie-fixer usr/local/bin/ollie-fixer-helper usr/share/applications/ollie-fixer.desktop
+        usr/local/bin/ollie-desktops usr/local/bin/ollie-desktops-helper usr/share/applications/ollie-desktops.desktop
+        usr/local/bin/ollie-set-account usr/local/bin/ollie-live-setup)
     for f in "$air"/usr/share/icons/hicolor/*/apps/ollie-*.png "$air"/usr/share/icons/hicolor/scalable/apps/ollie-*.svg; do files+=("${f#"$air/"}"); done
     mapfile -t files < <(printf '%s\n' "${files[@]}" | awk '!seen[$0]++')
     apps_updater_extra() {

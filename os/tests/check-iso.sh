@@ -175,6 +175,7 @@ check "No robot voice (ollie-say and Read aloud are gone)" bash -c "! test -e '$
 check "the in-game overlay switch" test -x "$r/usr/local/bin/ollie-overlay"
 check "ffmpeg for the Animator and the Sound Board" test -x "$r/usr/bin/ffmpeg"
 check "Ollie OS version 2.3" grep -qx "2.3" "$r/etc/ollie-version"
+check "Desktops: pick KDE Plasma, GNOME, COSMIC and 14 more (also asked at the first start)" bash -c "test -x '$r/usr/local/bin/ollie-desktops' && test -x '$r/usr/local/bin/ollie-desktops-helper' && bash -n '$r/usr/local/bin/ollie-desktops-helper' && [ \"\$(bash '$r/usr/local/bin/ollie-desktops-helper' list | wc -l)\" -eq 17 ] && grep -q ask_desktop '$r/usr/local/bin/ollie-first-setup' && test -s '$r/usr/share/applications/ollie-desktops.desktop' && test -s '$r/usr/share/icons/hicolor/256x256/apps/ollie-desktops.png'"
 check "Logins Keeper: keeps Firefox's logins safe (at login and every 30 minutes)" bash -c "test -x '$r/usr/local/bin/ollie-logins-keeper' && python3 -m py_compile '$r/usr/local/bin/ollie-logins-keeper' && test -L '$r/etc/systemd/user/default.target.wants/ollie-logins-keeper.service' && test -L '$r/etc/systemd/user/timers.target.wants/ollie-logins-keeper-save.timer'"
 check "the colourful app icons" test -s "$r/usr/share/icons/hicolor/256x256/apps/ollie-games.png"
 check "the controller helper and Play Time start with the desktop" bash -c "test -L '$r/etc/systemd/user/default.target.wants/ollie-padd.service' && test -L '$r/etc/systemd/user/default.target.wants/ollie-playtime.service' && test -x '$r/usr/local/lib/ollie/padd.py'"

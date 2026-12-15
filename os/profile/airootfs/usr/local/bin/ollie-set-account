@@ -30,7 +30,11 @@ login_screen_for() { # login_screen_for NAME
         printf '[Users]\nHideUsers=ollie\n' >/etc/sddm.conf.d/30-ollie-hide-setup-user.conf
     fi
     mkdir -p /var/lib/sddm
-    printf '[Last]\nUser=%s\nSession=/usr/share/wayland-sessions/plasma.desktop\n' "$1" >/var/lib/sddm/state.conf
+    # The desktop picked in Desktops (KDE Plasma unless another was picked).
+    local session
+    session="$(cat /etc/ollie/desktop-session 2>/dev/null)"
+    [[ -f $session ]] || session=/usr/share/wayland-sessions/plasma.desktop
+    printf '[Last]\nUser=%s\nSession=%s\n' "$1" "$session" >/var/lib/sddm/state.conf
     chown -R sddm:sddm /var/lib/sddm 2>/dev/null || true
 }
 

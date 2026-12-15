@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Desktops
+GenericName=Pick your desktop
+Comment=Switch between KDE Plasma, GNOME, COSMIC, Cinnamon, Xfce and more (your files come along)
+Exec=/usr/local/bin/ollie-desktops
+Icon=ollie-desktops
+Terminal=false
+Categories=Settings;System;
+Keywords=desktop;gnome;kde;plasma;cosmic;cinnamon;xfce;mate;lxqt;budgie;deepin;hyprland;sway;i3;

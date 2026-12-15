@@ -66,7 +66,9 @@ if [[ -n "$hash" ]]; then
         printf '[Users]\nHideUsers=ollie\n' >/etc/sddm.conf.d/30-ollie-hide-setup-user.conf
     fi
     mkdir -p /var/lib/sddm
-    printf '[Last]\nUser=%s\nSession=/usr/share/wayland-sessions/plasma.desktop\n' "$user" >/var/lib/sddm/state.conf
+    session="$(cat /etc/ollie/desktop-session 2>/dev/null)" # (picked in Desktops)
+    [[ -f $session ]] || session=/usr/share/wayland-sessions/plasma.desktop
+    printf '[Last]\nUser=%s\nSession=%s\n' "$user" "$session" >/var/lib/sddm/state.conf
     chown -R sddm:sddm /var/lib/sddm 2>/dev/null || true
 else
     passwd -d "$user" >/dev/null

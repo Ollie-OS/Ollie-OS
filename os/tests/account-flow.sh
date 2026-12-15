@@ -171,9 +171,9 @@ echo "started the virtual machine ($mode)"
 
 # From the USB, the first start asks the language (Enter: English), then Full
 # Ollie OS or Data Saver (Enter: Full), then Ollie AI (Escape: no), then the
-# username and password; never
+# desktop (Enter: KDE Plasma, already picked), then the username and password; never
 # how to install Ollie OS (the installer already put it on the whole drive).
-asked_language=false asked_edition=false asked_ai=false asked_install=false at_welcome=false
+asked_language=false asked_edition=false asked_ai=false asked_desktop=false asked_install=false at_welcome=false
 for ((t = 0; t <= 420; t += 10)); do
     screen="$(read_screen welcome)"
     if grep -qiE 'Which language' <<<"$screen" && ! $asked_language; then
@@ -188,6 +188,10 @@ for ((t = 0; t <= 420; t += 10)); do
         asked_ai=true
         sleep 2
         press_escape # No thanks (a test computer has no room for its download)
+    elif grep -qiE 'Which desktop' <<<"$screen" && ! $asked_desktop; then
+        asked_desktop=true
+        sleep 2
+        press_enter # KDE Plasma (Ollie OS's own), already picked: nothing to download
     elif grep -qiE 'How should Ollie OS go|Take the whole drive' <<<"$screen" && ! $asked_install; then
         asked_install=true
         sleep 2
@@ -201,6 +205,7 @@ done
 if $asked_language; then pass "first start asks the language first"; else fail "first start asks the language first"; fi
 if $asked_edition; then pass "then Full Ollie OS or Data Saver (Full picked)"; else fail "then Full Ollie OS or Data Saver (Full picked)"; fi
 if $asked_ai; then pass "then whether to have Ollie AI (No picked)"; else fail "then whether to have Ollie AI (No picked)"; fi
+if $asked_desktop; then pass "then which desktop (KDE Plasma kept)"; else fail "then which desktop (KDE Plasma kept)"; fi
 if $asked_install; then fail "no install question"; else pass "no install question"; fi
 if $at_welcome; then
     pass "then the Welcome window asking to create a username and password"

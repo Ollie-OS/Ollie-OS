@@ -1,0 +1,109 @@
+#!/bin/bash
+# Desktops: pick which desktop Ollie OS uses (KDE Plasma, GNOME, COSMIC, ...).
+# The one picked is downloaded if it is not on yet (ollie-desktops-helper, as
+# root) and used from the next login. Your files come along: every desktop
+# opens the same account and home folder.
+#   ollie-desktops           the window (from the apps menu)
+#   ollie-desktops --first   the first start's question: downloaded in the
+#                            background, used from the next login
+set -uo pipefail
+readonly TITLE="Desktops" HELPER=/usr/local/bin/ollie-desktops-helper
+first=${1:-}
+
+# What each one is like, in a few words.
+declare -A ABOUT=(
+    [plasma]="Ollie OS's own look: the start menu, Ollie AI with Windows key + A"
+    [gnome]="Clean and simple, with big app pictures"
+    [cosmic]="New and fast, from the makers of Pop!_OS"
+    [cinnamon]="Like Windows: a start menu and a bar at the bottom"
+    [xfce]="Light and quick, good on older computers"
+    [mate]="Classic and simple, two bars"
+    [lxqt]="Very light, for older computers"
+    [budgie]="Neat and modern, with a side panel"
+    [deepin]="Fancy and colourful, with a dock"
+    [enlightenment]="Shiny effects, very different"
+    [hyprland]="Windows that tile and animate (for keyboard fans)"
+    [sway]="Windows that tile (for keyboard fans)"
+    [i3]="Windows that tile, the classic one (for keyboard fans)"
+    [bspwm]="Windows that tile, set up by keyboard shortcuts"
+    [awesome]="Windows that tile, with a menu"
+    [dwm]="Tiny and fast, windows that tile"
+    [openbox]="Plain windows, right-click for the menu"
+)
+# How to start the apps there, for the window managers without a start menu.
+declare -A HOWTO=(
+    [hyprland]="Super (Windows key) + R opens the app finder, Super + Q a terminal, Super + C closes a window."
+    [sway]="Windows key + D opens the app finder, Windows key + Enter a terminal, Windows key + Shift + Q closes a window."
+    [i3]="The first time, it asks two questions: press Enter, then pick the Windows key (Win). Then Windows key + D opens the app finder, Windows key + Enter a terminal."
+    [bspwm]="Windows key + Space opens the app finder, Windows key + Enter a terminal, Windows key + W closes a window."
+    [awesome]="Click the desktop with the right mouse button for the menu; Windows key + Enter opens a terminal."
+    [dwm]="Alt + P opens the app finder, Alt + Shift + Enter a terminal, Alt + Shift + C closes a window."
+    [openbox]="Click the desktop with the right mouse button for the menu."
+)
+
+args=() cur=plasma
+while IFS='|' read -r id name have now; do
+    [[ $now == 1 ]] && cur=$id
+    label="$name: ${ABOUT[$id]}"
+    [[ $have == 1 && $id != plasma ]] && label+=" (already on)"
+    [[ $now == 1 ]] && label+=" (now)"
+    args+=("$id" "$label" "$([[ $now == 1 ]] && echo on || echo off)")
+done < <("$HELPER" list)
+
+text="Which desktop should Ollie OS use?
+Your files, games and apps stay the same on every one. You can change it later: Desktops, in the apps menu."
+pick="$(kdialog --title "$TITLE" --icon ollie-desktops --geometry 760x620 --radiolist "$text" "${args[@]}")" || exit 0
+[[ -n $pick ]] || exit 0
+if [[ $pick == "$cur" ]]; then
+    [[ -n $first ]] || kdialog --title "$TITLE" --msgbox "Ollie OS already uses that one."
+    exit 0
+fi
+name="$("$HELPER" list | awk -F'|' -v id="$pick" '$1 == id {print $2}')"
+have="$("$HELPER" list | awk -F'|' -v id="$pick" '$1 == id {print $3}')"
+
+note=""
+[[ $pick != plasma ]] && note="
+Ollie OS's own start menu, Ollie AI's Windows key + A and the Ollie OS
+look are part of KDE Plasma. On $name, Ollie OS's apps are still in its
+own app list, and Desktops brings KDE Plasma back any time."
+[[ -n ${HOWTO[$pick]:-} ]] && note+="
+
+On $name: ${HOWTO[$pick]}"
+if [[ $have != 1 ]]; then
+    kdialog --title "$TITLE" --yes-label "Download it" --no-label "Cancel" --yesno \
+        "$name is downloaded from the internet (it can take a while; GNOME and Deepin are
+more than 1 GB). Ollie OS is brought up to date at the same time.
+
+Your files stay exactly where they are.$note" || exit 0
+else
+    kdialog --title "$TITLE" --yes-label "Use $name" --no-label "Cancel" --yesno \
+        "Use $name from the next login? Your files stay exactly where they are.$note" || exit 0
+fi
+
+# First start: in the background, as a system job (it finishes even while the
+# desktop logs in again), and used from the next login.
+if [[ -n $first ]]; then
+    sudo -n systemd-run --quiet --no-block --unit="ollie-desktops-$$" "$HELPER" use "$pick" 2>/dev/null
+    kdialog --title "$TITLE" --passivepopup "Downloading $name in the background. It's used from the next time you log in." 15
+    exit 0
+fi
+
+bar="$(kdialog --title "$TITLE" --progressbar "Getting $name ready..." 100)"
+out="$(mktemp)"
+trap 'rm -f "$out"' EXIT
+sudo -n "$HELPER" use "$pick" 2>&1 | tee "$out" | while read -r word pct text; do
+    [[ $word == PROGRESS ]] || continue
+    qdbus6 $bar Set "" value "$pct" >/dev/null 2>&1
+    qdbus6 $bar setLabelText "$text" >/dev/null 2>&1
+done
+qdbus6 $bar close >/dev/null 2>&1
+if grep -qx DONE "$out"; then
+    kdialog --title "$TITLE" --yes-label "Log out now" --no-label "Later" --yesno \
+        "$name is ready! It starts the next time you log in. Your files are all there.
+
+Log out now to try it?" && {
+        qdbus6 org.kde.Shutdown /Shutdown logout >/dev/null 2>&1 || loginctl terminate-session "${XDG_SESSION_ID:-}" 2>/dev/null
+    }
+else
+    kdialog --title "$TITLE" --sorry "$(sed -n 's/^ERROR //p' "$out" | tail -n 1)"
+fi

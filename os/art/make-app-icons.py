@@ -84,6 +84,9 @@ ICONS = {
     "ollie-world": (BLUE, '<circle cx="128" cy="128" r="62"/><ellipse cx="128" cy="128" rx="26" ry="62"/><line x1="66" y1="128" x2="190" y2="128"/>'
                           '<path d="M76 98 H180 M76 158 H180" stroke-width="10"/>'),
     "ollie-recovery": (RED, '<circle cx="128" cy="128" r="62"/><circle cx="128" cy="128" r="28"/>' + lifebuoy_bands()),
+    "ollie-desktops": (BLUE, '<rect x="52" y="64" width="152" height="104" rx="12"/><line x1="128" y1="168" x2="128" y2="194"/>'
+                             '<line x1="96" y1="194" x2="160" y2="194"/><rect x="74" y="84" width="58" height="44" rx="6"/>'
+                             '<rect x="114" y="108" width="68" height="42" rx="6" fill="#336B9E"/>'),
     "ollie-settings": (SLATE, f'<path d="{gear(128, 128, 70, 52)}"/><circle cx="128" cy="128" r="20"/>'),
     "ollie-os-update": (GREEN, '<circle cx="128" cy="128" r="62"/><path d="M128 164 V94 M98 122 L128 92 L158 122"/>'),
     "ollie-update-checker": (MUSTARD, '<path d="M128 68 C100 68 88 92 88 118 V146 L72 168 H184 L168 146 V118 C168 92 156 68 128 68 Z"/><path d="M112 184 Q128 198 144 184"/>'),

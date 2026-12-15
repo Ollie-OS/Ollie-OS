@@ -79,6 +79,12 @@ No takes it off this computer." 2>/dev/null
     kdialog --title "Ollie AI" --passivepopup "Ollie AI is on! Press the Windows key + A to pick its brain (Small, Medium or Large) and download it." 15 2>/dev/null
 }
 
+# Which desktop: KDE Plasma (Ollie OS's own), GNOME, COSMIC, ... (ollie-desktops).
+# Another one is downloaded in the background and used from the next login.
+ask_desktop() {
+    /usr/local/bin/ollie-desktops --first 2>/dev/null
+}
+
 # Has the first start been done (the account made or skipped)?
 setup_done=0
 for done in /var/lib/ollie/setup-done "$BOOTMNT/ollie-account.conf" "$BOOTMNT/ollie-setup-skipped"; do
@@ -102,6 +108,7 @@ if [[ -d /run/archiso ]]; then
         ask_language
         ask_edition
         ask_ai
+        ask_desktop
     fi
 elif [[ -e $AFTER_RECOVERY && ! $HOME/.config/ollie/language-asked -nt $AFTER_RECOVERY ]]; then
     ask_language
@@ -110,6 +117,7 @@ elif [[ -e $AFTER_RECOVERY && ! $HOME/.config/ollie/language-asked -nt $AFTER_RE
     if ((setup_session)); then
         ask_edition
         ask_ai
+        ask_desktop
     else
         sudo -n systemd-run --quiet --no-block --unit="ollie-data-saver-$$" /usr/local/bin/ollie-data-saver --again 2>/dev/null
     fi
