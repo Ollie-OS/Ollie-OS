@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ollie OS</title>
-<meta name="description" content="Ollie OS: the fun gaming computer, made by biobro. Steam, retro games, Ollie Pet, School Planner, Ollie Paint and more, built on Arch Linux. Free.">
+<meta name="description" content="Ollie OS: the fun gaming computer, made by Ollie. Steam, retro games, Ollie Pet, School Planner, Ollie Paint and more, built on Arch Linux. Free.">
 <meta property="og:title" content="Ollie OS">
-<meta property="og:description" content="The fun gaming computer, made by biobro. Free, built on Arch Linux.">
+<meta property="og:description" content="The fun gaming computer, made by Ollie. Free, built on Arch Linux.">
 <meta property="og:image" content="ollie-os-banner.png">
 <link rel="icon" href="ollie-os.svg" type="image/svg+xml">
 <style>
@@ -229,7 +229,7 @@
   <div class="wrap">
     <img class="cube" src="ollie-os.svg" alt="The Ollie OS cube">
     <h1>Ollie OS</h1>
-    <p class="tag">The fun gaming computer, made by biobro</p>
+    <p class="tag">The fun gaming computer, made by Ollie</p>
     <p class="sub">Steam · retro games · Ollie Pet · Coding Quest · Math Quest · and lots more</p>
     <div class="actions">
       <a class="btn gold" href="#get">Download Ollie OS</a>
@@ -495,13 +495,13 @@
   <div class="wrap">
     <span class="kicker">Recommendations</span>
     <h2>What should Ollie OS have next?</h2>
-    <p class="lead">An app, a game, a fix, a colour? Send your idea. biobro reads every one, and the best ones get made.</p>
+    <p class="lead">An app, a game, a fix, a colour? Send your idea. Ollie reads every one, and the best ones get made.</p>
     <div class="ideas-top">
       <a class="btn gold" href="https://github.com/robertpjenkins-bot/Ollie-OS/issues/new?title=Idea%3A%20&body=%23%23%23%20My%20recommendation%0A%0A%0A%0A%23%23%23%20Why%20it%20would%20be%20good%0A%0A" target="_blank" rel="noopener">Send a recommendation</a>
       <a class="btn dark" href="https://github.com/robertpjenkins-bot/Ollie-OS/issues?q=is%3Aissue+in%3Atitle+Idea%3A" target="_blank" rel="noopener">See them on GitHub</a>
       <a class="btn dark" id="report" href="https://github.com/robertpjenkins-bot/Ollie-OS/issues/new?title=Problem%3A%20&amp;labels=bug&amp;body=%23%23%23%20What%20went%20wrong%0A%0A%0A%23%23%23%20What%20were%20you%20doing%20when%20it%20happened%0A%0A%0A%23%23%23%20Which%20computer%20%28for%20example%20Dell%20laptop%2C%20Steam%20Deck%2C%20Mac%29%0A%0A%0A%23%23%23%20Which%20Ollie%20OS%20%28the%20version%20in%20Settings%2C%20or%20the%20date%20you%20got%20it%29%0A%0A%0A%23%23%23%20A%20screenshot%20%28drag%20it%20in%20here%2C%20if%20you%20have%20one%29%0A%0A" target="_blank" rel="noopener">Report a problem</a>
     </div>
-    <p class="ideas-note">Something not working? Report a problem: say what went wrong, what you were doing and which computer, and add a screenshot if you can. biobro reads every report. Both buttons open a form on GitHub (you need a GitHub account, which is for people 13 and older: under 13, ask a grown-up to send it). Start an idea's title with "Idea:". Vote for an idea with a thumbs up on GitHub.</p>
+    <p class="ideas-note">Something not working? Report a problem: say what went wrong, what you were doing and which computer, and add a screenshot if you can. Ollie reads every report. Both buttons open a form on GitHub (you need a GitHub account, which is for people 13 and older: under 13, ask a grown-up to send it). Start an idea's title with "Idea:". Vote for an idea with a thumbs up on GitHub.</p>
     <div class="ideas" id="idea-list"><div class="ideas-empty">Getting the recommendations...</div></div>
   </div>
 </section>
@@ -534,7 +534,7 @@
 
 <footer>
   <img src="ollie-os.svg" alt="">
-  <div>Ollie OS, made by biobro · Built on <a href="https://archlinux.org">Arch Linux</a> · <a href="https://github.com/robertpjenkins-bot/Ollie-OS">See it on GitHub</a></div>
+  <div>Ollie OS, made by Ollie · Built on <a href="https://archlinux.org">Arch Linux</a> · <a href="https://github.com/robertpjenkins-bot/Ollie-OS">See it on GitHub</a></div>
   <div style="margin-top: 6px;">Ollie OS's own code is free (MIT License). It is built from free software by many other people: see <a href="https://github.com/robertpjenkins-bot/Ollie-OS/blob/claude/fervent-gates-cs7smv/THIRD-PARTY-NOTICES.md">licences and other people's work</a>.</div>
   <div style="margin-top: 6px;">Not made by or connected with Valve, Microsoft, Apple, Dell or Nintendo; Steam, Windows, Mac and the other names are trademarks of their owners.</div>
   <div style="margin-top: 6px;">The desktop picture is put together from real app windows. Some pictures show Noto Emoji (Apache 2.0).</div>
@@ -582,7 +582,7 @@
           var votes = (i.reactions && i.reactions['+1']) || 0;
           meta.appendChild(el('span', null, votes + (votes === 1 ? ' vote' : ' votes')));
           meta.appendChild(el('span', null, new Date(i.created_at).toLocaleDateString()));
-          var link = el('a', null, 'by ' + ((i.user && i.user.login) || 'someone'));
+          var link = el('a', null, 'See it');  // (no names: whoever sent it stays private)
           if (/^https:\/\/github\.com\//.test(i.html_url || '')) { link.href = i.html_url; link.target = '_blank'; link.rel = 'noopener'; }
           meta.appendChild(link);
           card.appendChild(meta);
