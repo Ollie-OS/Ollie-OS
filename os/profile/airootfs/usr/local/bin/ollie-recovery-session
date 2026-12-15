@@ -5,7 +5,7 @@
 # goes back to the login screen.
 # The login screen remembers the last session: the next login is the normal
 # desktop again.
-session="$(cat /etc/ollie/desktop-session 2>/dev/null)" # (the desktop picked in Desktops)
+session="$(cat /etc/ollie/desktop-session 2>/dev/null || true)" # (the desktop picked in Desktops)
 [[ -f $session ]] || session=/usr/share/wayland-sessions/plasma.desktop
 sudo -n sed -i "s|^Session=.*ollie-recovery.*|Session=$session|" /var/lib/sddm/state.conf 2>/dev/null
 export XDG_CURRENT_DESKTOP=KDE QT_QPA_PLATFORM=wayland

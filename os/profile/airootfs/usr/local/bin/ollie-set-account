@@ -32,7 +32,7 @@ login_screen_for() { # login_screen_for NAME
     mkdir -p /var/lib/sddm
     # The desktop picked in Desktops (KDE Plasma unless another was picked).
     local session
-    session="$(cat /etc/ollie/desktop-session 2>/dev/null)"
+    session="$(cat /etc/ollie/desktop-session 2>/dev/null || true)"
     [[ -f $session ]] || session=/usr/share/wayland-sessions/plasma.desktop
     printf '[Last]\nUser=%s\nSession=%s\n' "$1" "$session" >/var/lib/sddm/state.conf
     chown -R sddm:sddm /var/lib/sddm 2>/dev/null || true
