@@ -38,4 +38,4 @@ Want to help a 9-year-old developer make Ollie-OS even better? Feel free to open
 
 <img width="3840" height="2160" alt="desktop" src="https://github.com/user-attachments/assets/8be2fca1-2326-47d3-b7bb-0ab0e0dc5587" />
 <img width="1600" height="520" alt="image-1793888644930" src="https://github.com/user-attachments/assets/a233df66-32a0-46fd-aecb-8cbe7632bc3f" />
-https://robertpjenkins-bot.github.io/Ollie-OS/
+https://github.com/Ollie-OS/Ollie-OS
