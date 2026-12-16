@@ -8,8 +8,8 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/robertpjenkins-bot/oliver/internal/backend"
-	"github.com/robertpjenkins-bot/oliver/internal/prefix"
+	"github.com/ollie-os/ollie-os/internal/backend"
+	"github.com/ollie-os/ollie-os/internal/prefix"
 )
 
 const doctorSynopsis = `oliver doctor

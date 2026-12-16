@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/robertpjenkins-bot/oliver/internal/prefix"
-	"github.com/robertpjenkins-bot/oliver/internal/runner"
+	"github.com/ollie-os/ollie-os/internal/prefix"
+	"github.com/ollie-os/ollie-os/internal/runner"
 )
 
 const reportSynopsis = `oliver report [-o file]

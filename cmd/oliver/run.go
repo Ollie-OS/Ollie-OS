@@ -10,11 +10,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/robertpjenkins-bot/oliver/internal/backend"
-	"github.com/robertpjenkins-bot/oliver/internal/compat"
-	"github.com/robertpjenkins-bot/oliver/internal/pe"
-	"github.com/robertpjenkins-bot/oliver/internal/prefix"
-	"github.com/robertpjenkins-bot/oliver/internal/runner"
+	"github.com/ollie-os/ollie-os/internal/backend"
+	"github.com/ollie-os/ollie-os/internal/compat"
+	"github.com/ollie-os/ollie-os/internal/pe"
+	"github.com/ollie-os/ollie-os/internal/prefix"
+	"github.com/ollie-os/ollie-os/internal/runner"
 )
 
 // runFlags are the options shared by `run` and `why`.

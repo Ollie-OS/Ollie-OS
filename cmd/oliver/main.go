@@ -10,8 +10,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/robertpjenkins-bot/oliver/internal/config"
-	"github.com/robertpjenkins-bot/oliver/internal/ui"
+	"github.com/ollie-os/ollie-os/internal/config"
+	"github.com/ollie-os/ollie-os/internal/ui"
 )
 
 // version is overridden at build time with -ldflags "-X main.version=...".

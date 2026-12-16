@@ -12,7 +12,7 @@
 # (Where the GitHub command, gh, is installed and signed in, it publishes it
 # all by itself.)
 set -uo pipefail
-readonly REPO=robertpjenkins-bot/Ollie-OS TITLE="Ollie OS Update Publisher"
+readonly REPO=Ollie-OS/Ollie-OS TITLE="Ollie OS Update Publisher"
 readonly MARK='<!-- ollie-update -->'
 have() { command -v "$1" >/dev/null 2>&1; }
 have kdialog || { echo "$TITLE needs kdialog (Ollie OS, SteamOS's desktop and KDE have it)."; exit 1; }
@@ -95,7 +95,7 @@ update's files opened next to it.
 Then everyone with the Update Checker gets a notification about
 \"$name\".
 
-(Not signed in to GitHub in the browser? Sign in as robertpjenkins-bot
+(Not signed in to GitHub in the browser? Sign in as Ollie-OS
 first, then click the page's address again: it is in the folder too.)"
 printf '%s\n' "https://github.com/$REPO/releases/new?tag=$tag&title=$(urlencode "$name")&body=$(urlencode "$body")" >"$dir/release-page-address.txt"
 exit 0

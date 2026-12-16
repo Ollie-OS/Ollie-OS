@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/robertpjenkins-bot/oliver/internal/config"
-	"github.com/robertpjenkins-bot/oliver/internal/petest"
-	"github.com/robertpjenkins-bot/oliver/internal/ui"
+	"github.com/ollie-os/ollie-os/internal/config"
+	"github.com/ollie-os/ollie-os/internal/petest"
+	"github.com/ollie-os/ollie-os/internal/ui"
 )
 
 // system is a synthetic Linux install with compatibility runtimes on it,

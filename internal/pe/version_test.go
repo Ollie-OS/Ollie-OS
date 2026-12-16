@@ -4,7 +4,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/robertpjenkins-bot/oliver/internal/petest"
+	"github.com/ollie-os/ollie-os/internal/petest"
 )
 
 func TestVersionResourceIsParsed(t *testing.T) {

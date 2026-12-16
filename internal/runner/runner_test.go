@@ -6,9 +6,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/robertpjenkins-bot/oliver/internal/backend"
-	"github.com/robertpjenkins-bot/oliver/internal/pe"
-	"github.com/robertpjenkins-bot/oliver/internal/prefix"
+	"github.com/ollie-os/ollie-os/internal/backend"
+	"github.com/ollie-os/ollie-os/internal/pe"
+	"github.com/ollie-os/ollie-os/internal/prefix"
 )
 
 func wineBackend() *backend.Backend {

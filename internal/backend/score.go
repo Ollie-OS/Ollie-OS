@@ -5,7 +5,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/robertpjenkins-bot/oliver/internal/pe"
+	"github.com/ollie-os/ollie-os/internal/pe"
 )
 
 // Profile selects the trade-off to optimise for. Games want the Direct3D

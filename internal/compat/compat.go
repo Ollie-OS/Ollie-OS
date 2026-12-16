@@ -16,7 +16,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/robertpjenkins-bot/oliver/internal/pe"
+	"github.com/ollie-os/ollie-os/internal/pe"
 )
 
 // Severity ranks how much a caveat matters.

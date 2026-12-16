@@ -1,7 +1,7 @@
 ![Ollie OS 2.2](docs/ollie-os-banner.png)
 
 # Oliver DEMO AVAILABLE
-🌐 **Website: https://robertpjenkins-bot.github.io/Ollie-OS/** · Downloads: [Ollie OS 2.2](https://github.com/robertpjenkins-bot/Ollie-OS/releases/tag/ollieosv2.2)
+🌐 **Website: https://ollie-os.github.io/Ollie-OS/** · Downloads: [Ollie OS 2.2](https://github.com/Ollie-OS/Ollie-OS/releases/tag/ollieosv2.2)
 
 Ollie OS was dreamed up, designed and tested by an 8-year-old, built with help from AI (Claude). Great for gaming: comes with Wine, Steam and more, plus a debugger and a driver installer. Easy to install KID FREINDLY WITH UPDATE VERSION 1.3
 <img width="3840" height="2160" alt="desktop" src="https://github.com/user-attachments/assets/8be2fca1-2326-47d3-b7bb-0ab0e0dc5587" />
@@ -61,7 +61,7 @@ second download (and no 1 to 2 hour build). If macOS will not open the download,
 open Terminal and paste:
 
 ```
-bash <(curl -fsSL https://raw.githubusercontent.com/robertpjenkins-bot/Ollie-OS/claude/fervent-gates-cs7smv/os/usb/mac/ollie-mac-install.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/Ollie-OS/Ollie-OS/claude/fervent-gates-cs7smv/os/usb/mac/ollie-mac-install.sh)
 ```
 
 **Already have Ollie OS?** Download the **Ollie OS Latest Updater** and open it:
@@ -98,7 +98,7 @@ parent PIN.
 asks): when there's a new update you get a notification with an Install
 button. Update Ollie OS keeps everything else up to date in one click.
 
-🌐 Website: https://robertpjenkins-bot.github.io/Ollie-OS/
+🌐 Website: https://ollie-os.github.io/Ollie-OS/
 
 ## Licences
 

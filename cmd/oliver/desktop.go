@@ -7,8 +7,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/robertpjenkins-bot/oliver/internal/compat"
-	"github.com/robertpjenkins-bot/oliver/internal/pe"
+	"github.com/ollie-os/ollie-os/internal/compat"
+	"github.com/ollie-os/ollie-os/internal/pe"
 )
 
 // exeMimeTypes are the MIME types desktops use for Windows programs. Different

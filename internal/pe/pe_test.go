@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/robertpjenkins-bot/oliver/internal/petest"
+	"github.com/ollie-os/ollie-os/internal/petest"
 )
 
 // buildPE writes a fixture image into dir and returns its path.

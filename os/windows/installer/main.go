@@ -23,7 +23,7 @@ import (
 )
 
 const (
-	repo = "robertpjenkins-bot/Ollie-OS"
+	repo = "Ollie-OS/Ollie-OS"
 	tag  = "ollie-os-newest"
 )
 

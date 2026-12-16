@@ -14,12 +14,12 @@
 # Two ways to start it:
 #   - double-click this file (macOS may ask first: see "Read me.txt"), or
 #   - paste this in Terminal (nothing for macOS to block):
-#       bash <(curl -fsSL https://raw.githubusercontent.com/robertpjenkins-bot/Ollie-OS/claude/fervent-gates-cs7smv/os/usb/mac/ollie-mac-install.sh)
+#       bash <(curl -fsSL https://raw.githubusercontent.com/Ollie-OS/Ollie-OS/claude/fervent-gates-cs7smv/os/usb/mac/ollie-mac-install.sh)
 #
 # Written for the bash that comes with macOS (3.2): no "set -u" (an empty list
 # is an error there), no mapfile, no ${x,,}.
 set -o pipefail
-REPO="${OLLIE_MAC_REPO:-robertpjenkins-bot/Ollie-OS}" TAG="${OLLIE_MAC_TAG:-ollie-os-newest}"
+REPO="${OLLIE_MAC_REPO:-Ollie-OS/Ollie-OS}" TAG="${OLLIE_MAC_TAG:-ollie-os-newest}"
 # The release called ollie-os-newest first; if it is not there (or has no ISO),
 # the newest of all the releases that has an Ollie OS ISO in it.
 API="${OLLIE_MAC_API:-https://api.github.com/repos/$REPO/releases/tags/$TAG}"

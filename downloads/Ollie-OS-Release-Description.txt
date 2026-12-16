@@ -2,7 +2,7 @@
 
 Made by biobro (age 8). A gaming computer built on Arch Linux, with Steam, Minecraft, retro games and Ollie's own apps.
 
-![Ollie OS](https://raw.githubusercontent.com/robertpjenkins-bot/Ollie-OS/claude/fervent-gates-cs7smv/docs/ollie-os-showcase-1.5.jpg?v=1.5)
+![Ollie OS](https://raw.githubusercontent.com/Ollie-OS/Ollie-OS/claude/fervent-gates-cs7smv/docs/ollie-os-showcase-1.5.jpg?v=1.5)
 
 ### What's new in 1.5
 - **Works with Secure Boot.** No more turning Secure Boot off in the BIOS. The first time, a blue screen says "Verification failed": press Enter, then any key quickly, then **Enroll key from disk → OLLIE_OS → OLLIE-OS-KEY.cer → Continue → Yes → Reboot**. Only once on each computer.
@@ -31,7 +31,7 @@ Made by biobro (age 8). A gaming computer built on Arch Linux, with Steam, Minec
 
 **Mac (Apple chip M1 to M4, or Intel):** the Mac installer makes the USB drive for a Steam Deck or PC (an Apple-chip Mac can't run Ollie OS itself). If your Mac won't open it, open Terminal and paste this one line:
 
-`bash <(curl -fsSL https://raw.githubusercontent.com/robertpjenkins-bot/Ollie-OS/claude/fervent-gates-cs7smv/os/usb/mac/ollie-mac-install.sh)`
+`bash <(curl -fsSL https://raw.githubusercontent.com/Ollie-OS/Ollie-OS/claude/fervent-gates-cs7smv/os/usb/mac/ollie-mac-install.sh)`
 
 Or go to System Settings → Privacy & Security and press **Open Anyway** (if the .dmg won't open at all, use **Ollie-OS-Installer-Mac.zip**).
 
@@ -41,4 +41,4 @@ Or go to System Settings → Privacy & Security and press **Open Anyway** (if th
 Download **Ollie-OS-Latest-Updater-x86_64.AppImage** and open it. It brings everything above. If the Update Checker is on, you'll also get a notification.
 
 ### Licences
-Ollie OS's own code is MIT-licensed. It is built from free software by many other people: see [THIRD-PARTY-NOTICES.md](https://github.com/robertpjenkins-bot/Ollie-OS/blob/claude/fervent-gates-cs7smv/THIRD-PARTY-NOTICES.md) for what, its licences and its source code. Not made by or connected with Valve, Microsoft, Apple, Mojang, Dell or Nintendo. Windows needs its own licence. Only use games you own.
+Ollie OS's own code is MIT-licensed. It is built from free software by many other people: see [THIRD-PARTY-NOTICES.md](https://github.com/Ollie-OS/Ollie-OS/blob/claude/fervent-gates-cs7smv/THIRD-PARTY-NOTICES.md) for what, its licences and its source code. Not made by or connected with Valve, Microsoft, Apple, Mojang, Dell or Nintendo. Windows needs its own licence. Only use games you own.

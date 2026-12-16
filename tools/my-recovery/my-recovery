@@ -11,7 +11,7 @@
 #   my-recovery HELPER   (in a Konsole window; HELPER: the recovery-helper)
 set -uo pipefail
 helper=${1:?}
-readonly REPO=robertpjenkins-bot/Ollie-OS
+readonly REPO=Ollie-OS/Ollie-OS
 readonly API="https://api.github.com/repos/$REPO/releases/tags/ollie-os-newest"
 readonly LIST_API="https://api.github.com/repos/$REPO/releases?per_page=30"
 bold=$'\e[1m' teal=$'\e[36m' red=$'\e[31m' green=$'\e[32m' reset=$'\e[0m'

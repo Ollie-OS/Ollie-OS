@@ -120,7 +120,7 @@ carry_licences() { # carry_licences KIT ORIGINAL-FILE...
     {
         echo "Free software carried by this Ollie OS program, from the computer it was built on."
         echo "Each one's licence is in licenses/. Its source code: where each line says; or ask at"
-        echo "https://github.com/robertpjenkins-bot/Ollie-OS/issues and you will be sent it (this"
+        echo "https://github.com/Ollie-OS/Ollie-OS/issues and you will be sent it (this"
         echo "offer is good for 3 years from when this program was made: $(date +%Y-%m-%d))."
         echo "This program itself also contains the AppImage runtime (MIT License,"
         echo "https://github.com/AppImage/type2-runtime)."

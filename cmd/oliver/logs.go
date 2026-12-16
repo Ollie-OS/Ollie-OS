@@ -6,7 +6,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/robertpjenkins-bot/oliver/internal/runner"
+	"github.com/ollie-os/ollie-os/internal/runner"
 )
 
 const logSynopsis = `oliver log [name]

@@ -14,7 +14,7 @@
 #   ollie-update-checker --enable|--disable   switch the checker on or off for everyone
 #                                      (the first-start question, Ollie OS Settings)
 set -uo pipefail
-readonly REPO=robertpjenkins-bot/Ollie-OS PREFIX=ollie-update- TITLE="Ollie OS Updates"
+readonly REPO=Ollie-OS/Ollie-OS PREFIX=ollie-update- TITLE="Ollie OS Updates"
 readonly MARK='<!-- ollie-update -->'
 cfg="$HOME/.config/ollie"
 seen="$cfg/updates-seen" installed="$cfg/updates-installed"

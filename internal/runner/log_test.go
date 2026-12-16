@@ -8,8 +8,8 @@ import (
 
 	"time"
 
-	"github.com/robertpjenkins-bot/oliver/internal/pe"
-	"github.com/robertpjenkins-bot/oliver/internal/prefix"
+	"github.com/ollie-os/ollie-os/internal/pe"
+	"github.com/ollie-os/ollie-os/internal/prefix"
 )
 
 func TestExecuteRecordsOutputAndExitStatus(t *testing.T) {

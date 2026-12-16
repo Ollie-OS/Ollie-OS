@@ -1,6 +1,6 @@
 // Download Tracker (ollie-download-tracker): how many times each file of a
 // project's GitHub releases was downloaded. The account is always biobro's
-// (GitHub login robertpjenkins-bot); type the project, or tap one.
+// (GitHub login Ollie-OS); type the project, or tap one.
 // For tests: --api URL (instead of GitHub's), --shot FILE (saves a picture
 // of the window after loading, then quits).
 import QtQuick
@@ -14,7 +14,7 @@ ApplicationWindow {
     visible: true
     title: "Download Tracker"
 
-    readonly property string owner: "robertpjenkins-bot"
+    readonly property string owner: "Ollie-OS"
     readonly property string ownerName: "biobro"
     readonly property var args: Qt.application.arguments
     function arg(name) { const i = args.indexOf(name); return i >= 0 && i + 1 < args.length ? args[i + 1] : "" }

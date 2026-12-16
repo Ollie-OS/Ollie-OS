@@ -84,7 +84,7 @@ table.dl td.n { text-align: right; font-weight: 600; }
 "use strict";
 const $ = (s, r = document) => r.querySelector(s);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); for (const k of kids) e.append(k); return e; };
-const OWNER = "robertpjenkins-bot", OWNER_NAME = "biobro", REPO = "Ollie-OS";
+const OWNER = "Ollie-OS", OWNER_NAME = "biobro", REPO = "Ollie-OS";
 const THEMES = [
   ["Teal", "#14b8a6", "#0f766e", "#083c38", "rgba(94,234,212,.55)", "#9eeee4", "#2dd4bf", "#0b4f4a"],
   ["Purple", "#a855f7", "#7e22ce", "#2e1065", "rgba(216,180,254,.55)", "#e9d5ff", "#c084fc", "#3b0764"],

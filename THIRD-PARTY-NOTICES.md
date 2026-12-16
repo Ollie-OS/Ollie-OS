@@ -27,7 +27,7 @@ the source code.
   from are in `/usr/local/share/ollie/secureboot/` (COPYRIGHT and README).
 
 **Source code on request.** For anything in an Ollie OS ISO or download under
-the GPL or LGPL: ask at <https://github.com/robertpjenkins-bot/Ollie-OS/issues>
+the GPL or LGPL: ask at <https://github.com/Ollie-OS/Ollie-OS/issues>
 and you will be sent its source code, for 3 years after that ISO or download
 was made.
 

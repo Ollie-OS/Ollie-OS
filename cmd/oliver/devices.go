@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/robertpjenkins-bot/oliver/internal/device"
-	"github.com/robertpjenkins-bot/oliver/internal/prefix"
+	"github.com/ollie-os/ollie-os/internal/device"
+	"github.com/ollie-os/ollie-os/internal/prefix"
 )
 
 const deviceSynopsis = `oliver device [list|attach|detach] ...

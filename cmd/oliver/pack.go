@@ -9,7 +9,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/robertpjenkins-bot/oliver/internal/pe"
+	"github.com/ollie-os/ollie-os/internal/pe"
 )
 
 const packSynopsis = `oliver pack <program.exe> [flags]

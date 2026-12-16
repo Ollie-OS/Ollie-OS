@@ -5,8 +5,8 @@ a Dell or other PC, or an Intel Mac. A Mac with an Apple chip can make the
 drive, but it cannot start Ollie OS itself. No Docker or anything else to
 install: it uses only what comes with macOS.
 
-Website: https://robertpjenkins-bot.github.io/Ollie-OS/
-All versions: https://github.com/robertpjenkins-bot/Ollie-OS/releases
+Website: https://ollie-os.github.io/Ollie-OS/
+All versions: https://github.com/Ollie-OS/Ollie-OS/releases
 
 HOW IT WORKS
   1. It looks in your Downloads folder for Ollie OS (ollie-os-...iso) first. If it
@@ -28,7 +28,7 @@ START IT
   Or open Terminal (Command + Space, type Terminal), paste this one line, and
   press Return (nothing for macOS to block):
 
-  bash <(curl -fsSL https://raw.githubusercontent.com/robertpjenkins-bot/Ollie-OS/claude/fervent-gates-cs7smv/os/usb/mac/ollie-mac-install.sh)
+  bash <(curl -fsSL https://raw.githubusercontent.com/Ollie-OS/Ollie-OS/claude/fervent-gates-cs7smv/os/usb/mac/ollie-mac-install.sh)
 
   macOS may ask whether Terminal may use the Downloads folder: click Allow.
   If macOS blocks writing to the drive: System Settings > Privacy & Security >
