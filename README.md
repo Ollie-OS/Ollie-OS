@@ -4,6 +4,8 @@
 
 ![Ollie-OS Desktop](desktop.png)
 
+🖱️ **[Try Ollie OS in your browser](https://ollie-os.github.io/Ollie-OS/demo/)**: no download, nothing to install. · 🌐 [Website](https://ollie-os.github.io/Ollie-OS/) · ⬇️ [Download](https://github.com/Ollie-OS/Ollie-OS/releases/latest)
+
 ## ✨ What is Ollie-OS?
 Ollie-OS makes Linux gaming simple and fun right out of the box. Built in **Go** on top of Arch Linux concepts, it bundles the tools needed to jump straight into games without complicated terminal setups:
 
